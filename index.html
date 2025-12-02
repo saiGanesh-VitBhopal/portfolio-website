@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Ganesh | Game & VR Developer</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #06090F;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,234,255,0.1);
+        }
+
+        nav h1 {
+            font-family: 'Orbitron';
+            color: #00eaff;
+            font-size: 26px;
+            letter-spacing: 3px;
+        }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 40px; }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: #00eaff; }
+
+        /* HERO */
+        .hero {
+            height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 60px;
+            background: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            background-blend-mode: overlay;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .hero h2 {
+            font-size: 58px;
+            font-family: 'Orbitron';
+            margin-bottom: 20px;
+            color: #00eaff;
+            text-shadow: 0 0 20px #00eaff;
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 20px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .cta-btn {
+            margin-top: 25px;
+            padding: 14px 32px;
+            background: #00eaff;
+            color: #000;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .cta-btn:hover { background: #00bcd4; }
+
+        /* SKILLS */
+        .skills {
+            padding: 80px 60px;
+            text-align: center;
+        }
+        .skills h3 {
+            font-size: 40px;
+            color: #00eaff;
+            margin-bottom: 30px;
+        }
+        .skill-box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .chip {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid #00eaff;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .chip:hover {
+            background: #00eaff;
+            color: black;
+            transform: translateY(-4px);
+        }
+
+        /* PROJECTS */
+        .projects {
+            padding: 80px 60px;
+        }
+        .projects h3 {
+            font-size: 40px;
+            color: #00eaff;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .project-card {
+            background: rgba(255,255,255,0.06);
+            margin: 25px 0;
+            padding: 30px;
+            border-left: 5px solid #00eaff;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px #00eaff;
+        }
+
+        .project-title {
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: #00eaff;
+        }
+
+        /* GAMES */
+        .games-section {
+            padding: 80px 60px;
+            text-align: center;
+        }
+        .games-section h3 {
+            font-size: 40px;
+            color: #00eaff;
+        }
+
+        .games-grid {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.07);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #00eaff;
+            transition: 0.4s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 20px #00eaff;
+        }
+
+        .game-card img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .game-card h4 { margin-top: 15px; }
+
+        .game-card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 22px;
+            background: #00eaff;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 25px;
+            background: rgba(255,255,255,0.06);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <h1>SAI GANESH</h1>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h2>Game Developer & VR Designer</h2>
+        <p>I am Sai Ganesh, a B.Tech CSE (Gaming Technology) student from VIT Bhopal. I specialize in Unity 3D, VR development, Blender modeling, UI/UX design, and interactive simulations.</p>
+        <a class="cta-btn" href="#projects">Explore My Work</a>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills">
+        <h3>Skills</h3>
+        <div class="skill-box">
+            <div class="chip">Unity 3D</div>
+            <div class="chip">Unity VR</div>
+            <div class="chip">Blender</div>
+            <div class="chip">Figma</div>
+            <div class="chip">JavaScript</div>
+            <div class="chip">Python</div>
+            <div class="chip">UI/UX</div>
+            <div class="chip">Game Design</div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+        <h3>Projects</h3>
+
+        <div class="project-card">
+            <div class="project-title">Human Anatomy VR Game (Unity + VR)</div>
+            <p>Designed and deployed a PC-based VR anatomy exploration game. Includes labeled organs, interactive VR controls, and immersive learning environment. Led a team of 3 members to build an education-focused simulation.</p>
+        </div>
+
+        <div class="project-card">
+            <div class="project-title">VR-Based Human Anatomy Structure</div>
+            <p>Built a complete 3D anatomy experience using Unity and Blender, featuring interactive organs and immersive body exploration.</p>
+        </div>
+
+        <div class="project-card">
+            <div class="project-title">Student & Exam Time Table Management UI (Figma)</div>
+            <p>Designed a complete scheduling system UI with clean navigation, calendar integration, and user-friendly workflow.</p>
+        </div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="games-section" id="games">
+        <h3>Play My Game</h3>
+
+        <div class="games-grid">
+
+            <!-- ONLY YOUR TIC TAC TOE GAME -->
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1580128642106-d8c8c35a7c23?auto=format&fit=crop&w=900" />
+                <h4>🎮 Tic Tac Toe (Cloud Deployed)</h4>
+                <a href="https://velvety-platypus-3135f4.netlify.app/" target="_blank">Play Now</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        © 2025 Sai Ganesh Nagamalla — Game Developer & VR Designer.
+    </footer>
+
+</body>
+</html>
